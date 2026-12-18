@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Core NN — Neural Networks. Without the Overhead.</title>
+<meta name="description" content="A lightweight JavaScript neural network library. Train, run and export models directly in your browser or Node.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233478e8'/><text x='16' y='22' font-size='13' font-family='monospace' fill='white' text-anchor='middle'>NN</text></svg>">
+</head>
+<body data-nav="home">
+<div id="hd"></div>
+<main>
+  <section class="hero"><div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="pill">Core NN <b>v0.4</b></span>
+        <h1 id="heroTitle">Neural Networks. <em>Without the Overhead.</em></h1>
+        <p class="lead" id="heroLead"></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="/docs/" id="cta1">Get Started</a>
+          <a class="btn btn-ghost" href="https://github.com/yhy704708-creator/ai-library" target="_blank" rel="noopener" id="cta2">View on GitHub</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>0</b><span id="s1">Dependencies</span></div>
+          <div class="stat"><b id="s2v">Local</b><span id="s2">Training</span></div>
+          <div class="stat"><b>INT8</b><span id="s3">Export</span></div>
+        </div>
+        <p style="margin-top:14px;font-size:12px;color:var(--soft)" id="snote"></p>
+      </div>
+      <div class="code">
+        <div class="code-hd"><span id="qslabel">QUICK START</span><button class="copy">copy</button></div>
+        <pre><span class="c">// browser or Node.js — no build step</span>
+<span class="k">const</span> vocab = CoreNN.<span class="n">buildVocab</span>(text, <span class="s">'word'</span>);
+<span class="k">const</span> enc   = CoreNN.<span class="n">encode</span>(text, vocab);
+<span class="k">const</span> model = <span class="k">new</span> CoreNN.<span class="n">Model</span>({ mode:<span class="s">'word'</span>, ctx:<span class="n">3</span>, dim:<span class="n">16</span>, hidden:<span class="n">128</span> });
+<span class="k">new</span> CoreNN.<span class="n">Trainer</span>(model, { lr:<span class="n">0.02</span> }).<span class="n">run</span>(enc, <span class="n">400</span>);
+model.<span class="n">generate</span>(<span class="s">'السلام'</span>, <span class="n">20</span>, <span class="n">0.7</span>);</pre>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-hd"><h2 id="featH"></h2><p id="featP"></p></div>
+    <div class="grid3" id="featGrid"></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-hd"><h2 id="docsH"></h2><p id="docsP"></p></div>
+    <div class="grid3" id="docCards"></div>
+    <div class="cta"><a class="btn btn-primary" href="/docs/" id="docsBtn">Documentation</a></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="sec-hd" style="margin-bottom:18px"><h2 id="pgH"></h2><p id="pgP"></p></div>
+        <div class="cta"><a class="btn btn-primary" href="/playground/" id="pgBtn">Playground</a><a class="btn btn-ghost" href="/api/" id="apiBtn">API Reference</a></div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="code-hd"><span>playground</span><span class="mono" style="font-size:11px" id="pgLive">live in your browser</span></div>
+        <div style="padding:14px">
+          <div class="kv"><span id="kLoss">Loss</span><span id="vLoss" class="mono">—</span></div>
+          <div class="meter"><i id="m1" style="width:62%"></i></div>
+          <div class="kv" style="margin-top:12px"><span id="kStep">Step</span><span id="vStep" class="mono">400 / 400</span></div>
+          <div class="meter"><i id="m2" style="width:100%"></i></div>
+          <div class="out" style="margin-top:14px" id="heroOut">السلام عليكم ورحمة الله</div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</main>
+<div id="ft"></div>
+<script src="/assets/js/i18n.js"></script>
+<script src="/assets/js/docs-data.js"></script>
+<script src="/assets/js/content-data.js"></script>
+<script src="/assets/js/site.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var t=CNN.t(), L=CNN.lang;
+  var tag=t.hero.tag, i=tag.indexOf('. ');
+  document.getElementById('heroTitle').innerHTML = i>-1 ? tag.slice(0,i+1)+' <em>'+tag.slice(i+2)+'</em>' : tag;
+  document.getElementById('heroLead').textContent=t.hero.lead;
+  document.getElementById('cta1').textContent=t.hero.cta1;
+  document.getElementById('cta2').textContent=t.hero.cta2;
+  document.getElementById('s1').textContent=t.hero.s1;
+  document.getElementById('s2v').textContent=t.hero.local;
+  document.getElementById('s2').textContent=t.hero.s2;
+  document.getElementById('s3').textContent=t.hero.s3;
+  document.getElementById('snote').textContent='* '+t.hero.note;
+  document.getElementById('qslabel').textContent=t.hero.quick;
+  document.getElementById('featH').textContent=t.feat.h;
+  document.getElementById('featP').textContent=t.feat.p;
+  var ic=['M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18','M4 12h16','M4 6h16M4 12h10M4 18h7','M4 18V9m5 9V5m5 13v-6m5 6V8','M12 4v6l4 2','M12 3v12m0 0-4-4m4 4 4-4M5 21h14'];
+  document.getElementById('featGrid').innerHTML=t.feat.items.map(function(it,k){
+    return '<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="'+ic[k]+'"/></svg></div><h3>'+it[0]+'</h3><p>'+it[1]+'</p></div>';
+  }).join('');
+  document.getElementById('docsH').textContent=t.docs.h;
+  document.getElementById('docsP').textContent=t.docs.p;
+  document.getElementById('docsBtn').textContent=t.docs.open;
+  document.getElementById('pgH').textContent=t.pgsec.h;
+  document.getElementById('pgP').textContent=t.pgsec.p;
+  document.getElementById('pgBtn').textContent=t.pgsec.open;
+  document.getElementById('apiBtn').textContent=t.nav.api;
+  var cards=[['introduction','quickstart','concepts'],['installation','training','export']][0];
+  document.getElementById('docCards').innerHTML=cards.map(function(s){
+    var d=DOCS.find(function(x){return x.slug===s;});
+    return '<a class="card" href="/docs/?p='+s+'" style="display:block;color:inherit;text-decoration:none"><h3>'+d.title[L]+'</h3><p>'+d.body[L].replace(/<[^>]+>/g,' ').trim().slice(0,110)+'…</p></a>';
+  }).join('');
+  document.getElementById('kLoss').textContent=t.pg.loss;
+  document.getElementById('kStep').textContent=t.pg.step;
+  document.getElementById('pgLive').textContent=t.pg.privacy;
+  document.getElementById('heroOut').textContent='السلام عليكم ورحمة الله';
+});
+</script>
+</body></html>

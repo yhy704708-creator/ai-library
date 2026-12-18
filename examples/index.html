@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Examples — Core NN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-nav="examples">
+<div id="hd"></div>
+<main><div class="wrap" style="padding:36px 22px 70px">
+  <h1 id="exH" style="font-size:clamp(27px,3.4vw,38px);font-weight:780"></h1>
+  <p id="exP" style="max-width:62ch"></p>
+  <div id="exBody" style="margin-top:24px;display:grid;gap:18px"></div>
+</div></main>
+<div id="ft"></div>
+<script src="/assets/js/i18n.js"></script>
+<script src="/assets/js/content-data.js"></script>
+<script src="/assets/js/site.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var t=CNN.t(), L=CNN.lang;
+  document.getElementById('exH').textContent=t.ex.h;
+  document.getElementById('exP').textContent=t.ex.p;
+  document.getElementById('exBody').innerHTML=EXAMPLES.map(function(e,i){
+    var esc=e.c.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    return '<div class="card" style="padding:0;overflow:hidden"><div class="code-hd"><span>'+(i+1)+'. '+(e.t[L]||e.t.en)+'</span><button class="copy">copy</button></div><pre>'+esc+'</pre></div>';
+  }).join('');
+  document.querySelectorAll('.code .copy').forEach(function(b){
+    b.onclick=function(){navigator.clipboard.writeText(b.closest('.card').querySelector('pre').innerText);b.textContent='✓';setTimeout(function(){b.textContent='copy';},1200);};
+  });
+});
+</script>
+</body></html>

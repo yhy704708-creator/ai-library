@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playground — Core NN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-nav="playground">
+<div id="hd"></div>
+<main><div class="wrap">
+  <div style="padding-top:28px"><h1 id="pgTitle" style="font-size:clamp(26px,3.2vw,34px);font-weight:780;margin:0 0 6px"></h1><p id="pgPriv" style="font-size:13.5px;margin:0"></p></div>
+  <div class="pg">
+    <div>
+      <div class="pg-panel">
+        <h3 id="lblData">Training data</h3>
+        <div class="field"><textarea id="data" spellcheck="false">السلام عليكم ورحمة الله وبركاته. الحمد لله رب العالمين. الرحمن الرحيم. مالك يوم الدين. إياك نعبد وإياك نستعين. اهدنا الصراط المستقيم. صراط الذين أنعمت عليهم.</textarea></div>
+        <div class="row2">
+          <div class="field"><label id="lblMode">Mode</label><select id="mode"><option value="word">word</option><option value="char">char</option></select></div>
+          <div class="field"><label id="lblCtx">Context</label><input id="ctx" type="number" value="3" min="1" max="12"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label id="lblDim">Dim</label><input id="dim" type="number" value="16" min="4" max="128"></div>
+          <div class="field"><label id="lblHidden">Hidden</label><input id="hidden" type="number" value="128" min="8" max="1024"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label id="lblSteps">Steps</label><input id="steps" type="number" value="400" min="20" max="20000"></div>
+          <div class="field"><label id="lblLr">Learning rate</label><input id="lr" type="number" value="0.02" step="0.005" min="0.001" max="0.2"></div>
+        </div>
+        <div class="pg-actions">
+          <button class="btn btn-primary" id="btnTrain">Train</button>
+          <button class="btn btn-ghost" id="btnStop" disabled>Stop</button>
+        </div>
+      </div>
+      <div class="pg-panel" style="margin-top:14px">
+        <h3 id="lblOut">Output</h3>
+        <div class="field"><label id="lblPrompt">Prompt</label><input id="prompt" value="السلام"></div>
+        <div class="pg-actions">
+          <button class="btn btn-ghost" id="btnGen" disabled>Generate</button>
+          <button class="btn btn-ghost" id="btnExport" disabled>Export package</button>
+          <button class="btn btn-ghost" id="btnImport">Import package</button>
+          <input type="file" id="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="pg-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h3 style="margin:0" id="lblLoss">Loss</h3>
+          <span class="mono" style="font-size:12px;color:var(--soft)" id="status">Idle</span>
+        </div>
+        <canvas id="loss" width="900" height="300"></canvas>
+        <div class="kv" style="margin-top:12px"><span id="kStep2">Step</span><span class="mono" id="vStep">0 / 0</span></div>
+        <div class="meter"><i id="meter"></i></div>
+        <div class="kv" style="margin-top:10px"><span id="kParams">Params</span><span class="mono" id="vParams">—</span></div>
+        <div class="kv"><span id="kLossV">Loss</span><span class="mono" id="vLoss">—</span></div>
+      </div>
+      <div class="pg-panel" style="margin-top:14px">
+        <h3 id="lblGen">Output</h3>
+        <div class="out" id="out">—</div>
+      </div>
+    </div>
+  </div>
+</div></main>
+<div id="ft"></div>
+<script src="/assets/js/i18n.js"></script>
+<script src="/core-nn.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/playground.js"></script>
+</body></html>
